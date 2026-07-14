@@ -1,0 +1,122 @@
+{
+  "experiment_id": "exp_4",
+  "dataset": "iris",
+  "random_state_split": 32,
+  "n_train": 112,
+  "n_test": 38,
+  "sklearn_version": "1.5.1",
+  "python_version": "3.12.13 (main, May  8 2026, 22:41:31) [GCC 14.2.0]",
+  "searches": [
+    {
+      "success": true,
+      "search_type": "GridSearchCV",
+      "mode": "literal",
+      "param_grid": {
+        "knn__n_neighbors": [
+          1,
+          2
+        ]
+      },
+      "cv": 5,
+      "best_params": {
+        "knn__n_neighbors": 1
+      },
+      "best_cv_score": 0.9557312252964426,
+      "n_candidates_evaluated": 2,
+      "best_estimator": "Pipeline(steps=[('scaler', StandardScaler()),\n                ('knn', KNeighborsClassifier(n_neighbors=1))])",
+      "assumption_log": {
+        "param_range": "np.arange(1,3) from OCR fragment; likely truncated.",
+        "cv": "cv=5 not specified in source; documented assumption."
+      },
+      "test_accuracy": 0.9736842105263158
+    },
+    {
+      "success": true,
+      "search_type": "RandomizedSearchCV",
+      "mode": "literal",
+      "param_distributions": {
+        "knn__n_neighbors": "range(1,5)"
+      },
+      "n_iter_configured": 8,
+      "n_iter": 8,
+      "random_state": 5,
+      "cv": 5,
+      "best_params": {
+        "knn__n_neighbors": 1
+      },
+      "best_cv_score": 0.9557312252964426,
+      "n_candidates_evaluated": 4,
+      "best_estimator": "Pipeline(steps=[('scaler', StandardScaler()),\n                ('knn', KNeighborsClassifier(n_neighbors=1))])",
+      "assumption_log": {
+        "n_iter": "Explicitly visible in source as 8.",
+        "random_state": "Explicitly visible in source as 5.",
+        "param_range": "range(1,5) from OCR fragment.",
+        "effective_n_iter": "Support size 4 < n_iter=8; sklearn evaluates 4 candidates.",
+        "cv": "cv=5 not specified in source; documented assumption."
+      },
+      "test_accuracy": 0.9736842105263158
+    },
+    {
+      "success": true,
+      "search_type": "GridSearchCV",
+      "mode": "canonical",
+      "param_grid": {
+        "knn__n_neighbors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "cv": 5,
+      "best_params": {
+        "knn__n_neighbors": 10
+      },
+      "best_cv_score": 0.9644268774703558,
+      "n_candidates_evaluated": 20,
+      "assumption_log": "Canonical mode: range(1,21) used for realistic demonstration.",
+      "test_accuracy": 0.9473684210526315
+    },
+    {
+      "success": true,
+      "search_type": "RandomizedSearchCV",
+      "mode": "canonical",
+      "param_distributions": {
+        "knn__n_neighbors": "range(1,31)"
+      },
+      "n_iter": 8,
+      "random_state": 5,
+      "cv": 5,
+      "best_params": {
+        "knn__n_neighbors": 14
+      },
+      "best_cv_score": 0.9644268774703558,
+      "n_candidates_evaluated": 8,
+      "assumption_log": "Canonical mode: range(1,31) with n_iter=8 for broader demonstration.",
+      "test_accuracy": 1.0
+    }
+  ],
+  "assumption_log": {
+    "test_size": "Scikit-learn default (0.25); not specified in source.",
+    "cv": "cv=5 used throughout; not specified in source.",
+    "n_iter": "n_iter=8 and random_state=5 are source-visible (high confidence).",
+    "grid_range_literal": "np.arange(1,3) from OCR fragment; likely truncated.",
+    "rand_range_literal": "range(1,5) from OCR fragment."
+  }
+}

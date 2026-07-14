@@ -1,0 +1,122 @@
+{
+  "experiment_id": "exp_2",
+  "dataset_name": "iris (scaler/normalizer/poly); synthetic (binarizer/imputer/encoder)",
+  "sklearn_version": "1.5.1",
+  "python_version": "3.12.13 (main, May  8 2026, 22:41:31) [GCC 14.2.0]",
+  "all_transformers_succeeded": true,
+  "transformer_results": [
+    {
+      "transformer": "StandardScaler",
+      "fit_on": "X_train only",
+      "input_shape": [
+        112,
+        4
+      ],
+      "output_shape": [
+        112,
+        4
+      ],
+      "train_col_means_near_zero": true,
+      "success": true,
+      "assumption_log": "Fit on training split only to prevent leakage."
+    },
+    {
+      "transformer": "Normalizer",
+      "norm": "l2",
+      "fit_on": "X_train only",
+      "input_shape": [
+        112,
+        4
+      ],
+      "output_shape": [
+        112,
+        4
+      ],
+      "row_norms_near_one": true,
+      "success": true,
+      "assumption_log": "Normalizer is stateless; fit() is a no-op. Default norm='l2' used."
+    },
+    {
+      "transformer": "Binarizer",
+      "raw_ocr_parameter": "0.92/52",
+      "interpreted_parameter": 0.5,
+      "confidence_level": "low",
+      "input_shape": [
+        3,
+        3
+      ],
+      "output_shape": [
+        3,
+        3
+      ],
+      "unique_output_values": [
+        0.0,
+        1.0
+      ],
+      "success": true,
+      "assumption_log": "Threshold from source is OCR-corrupted. Using 0.5 as canonical interpretation."
+    },
+    {
+      "transformer": "LabelEncoder",
+      "input_labels": [
+        "class_a",
+        "class_b",
+        "class_a",
+        "class_c",
+        "class_b"
+      ],
+      "classes": [
+        "class_a",
+        "class_b",
+        "class_c"
+      ],
+      "encoded_labels": [
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "inverse_transform_correct": true,
+      "success": true,
+      "assumption_log": "Synthetic categorical label vector used; source example was not recoverable."
+    },
+    {
+      "transformer": "SimpleImputer",
+      "strategy": "mean",
+      "input_shape": [
+        4,
+        3
+      ],
+      "output_shape": [
+        4,
+        3
+      ],
+      "no_nan_after_transform": true,
+      "column_means": [
+        4.0,
+        5.0,
+        6.0
+      ],
+      "success": true,
+      "assumption_log": "sklearn.preprocessing.Imputer is deprecated. Using sklearn.impute.SimpleImputer(strategy='mean') as modern equivalent."
+    },
+    {
+      "transformer": "PolynomialFeatures",
+      "degree": 5,
+      "input_shape": [
+        3,
+        3
+      ],
+      "output_shape": [
+        3,
+        56
+      ],
+      "n_input_features": 3,
+      "n_output_features": 56,
+      "feature_count_increased": true,
+      "success": true,
+      "assumption_log": "degree=5 explicitly stated in source. Synthetic 3-feature matrix used."
+    }
+  ]
+}
